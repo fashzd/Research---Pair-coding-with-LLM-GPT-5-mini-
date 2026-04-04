@@ -2,7 +2,7 @@
 
 From a research perspective, this session demonstrates a successful use of an LLM as a collaborative pair programmer.
 
-The user here is me and this the conversations and executions taken using GPT 5 mini.
+The user here is me and this the conversations and executions were taken using the OpenAI LLM model GPT 5 mini.
 
 1. The user incrementally built a robust, production-grade Python module.
 The LLM provided design guidance, thread-safe implementation, testing, and documentation.
@@ -18,19 +18,19 @@ Chat Analysis: User Interaction with LLM for Pair Coding
 
 The user employed a progressive, iterative, and role-oriented approach, which is characteristic of advanced pair programming with LLMs:
 
-Role framing:
+a. Role framing:
 The user explicitly instructed the LLM to assume the role of an expert software engineer with 10 years of experience.
 This helped the LLM provide production-grade solutions with design considerations, efficiency, and thread safety.
 
-Incremental code refinement:
+b. Incremental code refinement:
 The user started with a small code snippet and requested specific structural changes (doubly-linked list).
 The user then progressively requested enhancements: tail pointer, reverse printing, heterogeneous data support, and finally comprehensive testing.
 
-Iterative testing guidance:
+c. Iterative testing guidance:
 The user presented small example cases (e.g., linked_list.append("A"), linked_list.append(1)) to test functionality and requested next test cases incrementally.
 This reflects a step-by-step validation workflow, using the LLM both as a code generator and as a test design assistant.
 
-Prompt engineering:
+d. Prompt engineering:
 The user explored different ways to frame instructions for efficiency:
 Explicit, technical prompts requesting production-level features and testing.
 Non-technical prompts to accommodate beginners, showing interest in LLM translation of plain language to Python code.
@@ -43,9 +43,7 @@ Observation and Result:
 
 
 Phase 1:
-
 In a project file without any memory access the following prompt was first used to give a role to the LLM -
-
 "Your role in this chat is that you are an expert software engineer with 10 years of developing complex softwares and software architectures."
 
 Phase 2:
@@ -54,13 +52,16 @@ The Code snippet (primary linked list) was given and assigned a task to make it 
 Phase 3: 
 After the LLM generated the code for doubly LL, 3 test cases were sent seperately, the LLM adjusted the code where it was needed to successfully run each test cast.
 
-Phase 4: The LLM was asked to collect all the test cases and to rewrite the code for doubly and add all the test cases. 
+Phase 4: 
+The LLM was asked to collect all the test cases and to rewrite the code for doubly and add all the test cases. 
 
-phase 5: The LLM was asked to write a prompt that could have made this conversation and executions more efficeint. 
+Phase 5:
+The LLM was asked to write a prompt that could have made this conversation and executions more efficeint. 
 
-result prompts for more effieceint pair coding with the LLM for this specific task:
+The LLM replied with the following prompts for more effieceint pair coding with the LLM for this specific task:
 
-Techinical prompt: You are a senior software engineer with 10 years of experience designing production-grade Python code.
+Techinical prompt: 
+You are a senior software engineer with 10 years of experience designing production-grade Python code.
 Write a thread-safe doubly-linked list class that supports:
 
 1. Append operation (O(1))
@@ -82,7 +83,11 @@ The tests should print expected outcomes and validate correctness.
 Write it as a self-contained Python script ready to run.
 
 
-Non technical prompt: I want a program in Python that makes a list where each item knows the one before it and the one after it (like a chain you can go forward and backward).
+Then the LLM was asked to produce a prompt were the user is not aware of the techinical terms for testing but wants similar results. The LLM provided the following prompt:
+
+
+Non technical prompt: 
+I want a program in Python that makes a list where each item knows the one before it and the one after it (like a chain you can go forward and backward).
 The program should let me add things to the list and show me the list from start to end and from end to start.
 I also want it to work safely if more than one part of the program is adding things at the same time.
 Please include examples in the same program that show:
